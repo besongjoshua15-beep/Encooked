@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Meals | Encooked</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #fafafa; color: #2c3e50; }
+
+    /* COLORS */
+    :root {
+      --primary: #27ae60;
+      --secondary: #2c3e50;
+      --light: #f9f9f9;
+      --dark: #222;
+    }
+
+a { text-decoration: none; color: inherit;}
+
+    /* SEARCH SECTION */
+    .search-section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 140px 20px 60px; background: linear-gradient(to bottom, #f9fffa, #ecf9f0); }
+    .search-section h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 20px; }
+    .search-bar { display: flex; width: 100%; max-width: 600px; background: #fff; border-radius: 50px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 40px; }
+    .search-bar input { flex: 1; border: none; padding: 15px 20px; font-size: 1rem; outline: none; }
+    .search-bar button { background: #27ae60; color: #fff; border: none; padding: 15px 30px; font-size: 1rem; cursor: pointer; transition: 0.3s; }
+    .search-bar button:hover { background: #219150; }
+
+    /* QUICK SEARCH */
+    .quick-search { width: 100%; max-width: 1000px; margin: auto; }
+    .quick-search h2 { font-size: 1.8rem; margin-bottom: 20px; color: #27ae60; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
+    .quick-btn { background: #fff; text-decoration: none; border: 2px solid #27ae60; border-radius: 12px; padding: 15px; font-weight: 600; color: #27ae60; cursor: pointer; transition: 0.3s; }
+    .quick-btn:hover { background: #27ae60; color: #fff; }
+
+
+  </style>
+</head>
+<body>
+
+{% include 'navigation.html' %}
+
+<section class="search-section">
+  <h1>Discover Delicious Meals</h1>
+  <form class="search-bar" method="post" action="/find_meal">
+    <input name="meal" type="text" id="searchInput" placeholder="Enter meal name...">
+    <button type="submit">Search</button>
+  </form>
+
+  <div id="quick" class="quick-search">
+    <h2>Quick Picks</h2>
+    <div class="grid">
+      <a class="quick-btn" href="/search/fried%20rice">Fried Rice</a>
+      <a class="quick-btn" href="/search/egusi%20soup">Egusi Soup</a>
+      <a class="quick-btn" href="/search/spaghetti">Spaghetti</a>
+      <a class="quick-btn" href="/search/chicken%20soup">Chicken Soup</a>
+      <a class="quick-btn" href="/search/jollof%20rice">Jollof Rice</a>
+      <a class="quick-btn" href="/search/salad">Salad</a>
+    </div>
+  </div>
+</section>
+
+{% include 'footer.html' %}
+
+</body>
+</html>

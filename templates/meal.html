@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meal Preview | Encooked</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    body { font-family: 'Inter', sans-serif; margin: 0; background: #fafafa; color: #2c3e50; }
+
+    /* COLORS */
+    :root {
+      --primary: #27ae60;
+      --secondary: #2c3e50;
+      --light: #f9f9f9;
+      --dark: #222;
+    }
+a { text-decoration: none; color: inherit; }
+
+    /* HERO */
+     .hero{ display: flex; flex-wrap: wrap; justify-content: space-around; align-item: center; padding-top: 120px;}
+    .hero-text h1 { font-size: 2.5rem; margin-bottom: 15px; }
+    .budget { font-size: 1.2rem; color: #27ae60; font-weight: 600; }
+
+    /* INGREDIENTS */
+    .ingredients { max-width: 1000px; margin: auto; padding: 40px 20px; }
+    .ingredients h2 { font-size: 2rem; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-radius: 12px; overflow: hidden; }
+    th, td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; }
+    th { background: #27ae60; color: #fff; }
+    tr:last-child td { border-bottom: none; }
+
+    /* INSTRUCTIONS */
+    .instructions { max-width: 800px; margin: auto; padding: 40px 20px; }
+    .instructions h2 { font-size: 2rem; margin-bottom: 20px; }
+    .instructions p { background: #fff; padding: 20px; border-radius: 12px; line-height: 1.7; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+
+  </style>
+</head>
+<body>
+
+{% include 'navigation.html' %}
+
+<!-- HERO -->
+{% if response %}
+<section class="hero">
+  <div class="hero-text">
+    <h1 id="mealName"> {{ response['name'] }} </h1>
+    <p class="budget">Estimated Budget: <span id="mealBudget">{{ response['estimated_budget'] }}FCFA</span></p>
+  </div>
+  <div class="hero-img">
+    <img id="mealImage" src="{{ url_for('static', filename=response['image_url'] ) }}" alt="Meal Image">
+  </div>
+</section>
+
+<!-- INGREDIENTS -->
+<section class="ingredients">
+  <h2>Ingredients</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Quantity</th>
+        <th>Price</th>
+      </tr>
+    </thead>
+    <tbody id="ingredientsTable">
+    {% for item in response['ingredients'] %}
+    <tr>
+      <td>{{ item['ingredient_name'] }}</td>
+      <td>{{ item['quantity'] }}</td>
+      <td>{{ item['price'] }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<!-- INSTRUCTIONS -->
+<section class="instructions">
+  <h2>Instructions</h2>
+  <p id="mealInstructions">{{ response['instruction'] }}</p>
+</section>
+
+{% endif %}
+
+
+{% include 'footer.html' %}
+
+
+</body>
+</html>

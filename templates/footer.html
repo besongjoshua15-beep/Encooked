@@ -1,0 +1,62 @@
+<style>
+  /* FOOTER */
+    footer { background: var(--secondary); color: #ddd; padding: 60px 20px; }
+    .footer-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; max-width: 1200px; margin: auto; }
+    .footer-col h3 { color: #fff; margin-bottom: 15px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { color: #ddd; font-size: 0.95rem; transition: 0.3s; }
+    .footer-col ul li a:hover { color: var(--primary); }
+    .social-icons { display: flex; gap: 15px; margin-top: 15px; }
+    .social-icons a { background: #fff; color: var(--primary); padding: 8px 12px; border-radius: 50%; font-size: 1.2rem; transition: 0.3s; }
+    .social-icons a:hover { background: var(--primary); color: #fff; }
+    .footer-bottom { text-align: center; padding-top: 20px; font-size: 0.9rem; color: #aaa; }
+    .search-bar { display: flex; width: 100%; max-width: 600px; background: #fff; border-radius: 50px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 40px; }
+    .search-bar input { flex: 1; border: none; padding: 15px 5px; font-size: 1rem; outline: none; }
+    .search-bar button { background: #27ae60; color: #fff; border: none; padding: 15px 5px; font-size: 1rem; cursor: pointer; transition: 0.3s; }
+    .search-bar button:hover { background: #219150; }
+</style>
+<!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>Encooked</h3>
+        <p style="margin-bottom: 15px;">Your smart cooking assistant. Recipes, budgets, and step-by-step instructions— all in one place.</p>
+        <h3>Newsletter</h3>
+        <form class="search-bar" method="" action="">
+    <input name="email" type="email" id="emailInput" placeholder="Enter your Email...">
+    <button type="submit">Search</button>
+  </form>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#how">How it Works</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="search.html">Search Meals</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <ul>
+          <li>Email: support@encooked.com</li>
+          <li>Phone: +237 600 000 000</li>
+          <li>Location: Douala, Cameroon</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Follow Us</h3>
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <hr>
+      <p>&copy; 2025 Encooked. All rights reserved.</p>
+    </div>
+  </footer>
